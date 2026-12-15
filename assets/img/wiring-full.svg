@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 800" width="1180" height="800" role="img" aria-labelledby="t d">
+  <title id="t">PowerClamp 3 connection diagram with AUX outputs and battery</title>
+  <desc id="d">Turbine positive to TURBINE +, turbine negative to PCE NEGATIVE. PCE + and PCE NEGATIVE to the charge controller's PV+ and PV-, which charges a 48 V battery bank. SW divert load outputs R1 to R4 each go to a dump resistor, with the resistors' other ends joined to the SW divert load NEG. On the 6-way WAGO connector, pin 3 AUX 1 and pin 4 NEG drive SSR 1, pin 5 AUX 2 and pin 6 NEG drive SSR 2, and pin 1 BATT is fed from the battery positive through a 1 A fuse at the battery end. Pin 2 is not connected.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #17202A; }
+    .w { fill: none; stroke: #17202A; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .aux { fill: none; stroke: #1F6FD1; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .bat { fill: none; stroke: #1B873F; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .term { fill: #fff; stroke: #17202A; stroke-width: 2.5; }
+    .nc { fill: #244126; stroke: #8FA892; stroke-width: 2; }
+    .node { fill: #17202A; }
+    .box { fill: #EBEEF2; stroke: #17202A; stroke-width: 2.5; }
+    .lbl { font-size: 15px; font-weight: 600; }
+    .sub { font-size: 12.5px; fill: #5F6C79; }
+    .pin { font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+    .pinw { font-size: 11px; font-weight: 700; letter-spacing: .03em; fill: #fff; }
+    .pnum { font-size: 10px; fill: #A9BEAC; }
+    .grp { font-size: 10px; font-weight: 700; letter-spacing: .08em; fill: #C9D8CB; }
+    .cap { font-size: 11.5px; fill: #5F6C79; letter-spacing: .05em; }
+  </style>
+
+  <rect x="0" y="0" width="1180" height="800" fill="#fff"/>
+
+  <!-- ============ Turbine ============ -->
+  <rect class="box" x="40" y="100" width="180" height="160" rx="6"/>
+  <circle cx="110" cy="166" r="34" fill="#fff" stroke="#17202A" stroke-width="2.5"/>
+  <text x="110" y="177" text-anchor="middle" style="font-size:30px;font-weight:600">G</text>
+  <text x="110" y="226" text-anchor="middle" class="lbl">Turbine</text>
+  <text x="110" y="244" text-anchor="middle" class="sub">DC output</text>
+  <text x="206" y="145" text-anchor="end" class="pin">+</text>
+  <text x="206" y="225" text-anchor="end" class="pin">−</text>
+
+  <!-- ============ PowerClamp 3 ============ -->
+  <rect x="360" y="80" width="460" height="320" rx="6" fill="#244126" stroke="#1B3627" stroke-width="3"/>
+  <text x="590" y="168" text-anchor="middle" style="font-size:24px;font-weight:700;fill:#fff">PowerClamp 3</text>
+  <text x="590" y="190" text-anchor="middle" style="font-size:13px;fill:#C9D8CB">Diversion controller and crowbar</text>
+  <text x="374" y="144" class="pinw">TURBINE +</text>
+  <text x="374" y="224" class="pinw">PCE NEGATIVE</text>
+  <text x="806" y="144" text-anchor="end" class="pinw">PCE +</text>
+  <text x="806" y="224" text-anchor="end" class="pinw">PCE NEGATIVE</text>
+
+  <!-- 6-way WAGO, pin 6 on the left to pin 1 on the right -->
+  <rect x="360" y="322" width="214" height="72" rx="4" fill="none" stroke="#5E7A61" stroke-width="1.5"/>
+  <text x="368" y="338" class="grp">AUX / BATT (6-WAY WAGO)</text>
+  <text x="376" y="362" text-anchor="middle" class="pnum">6</text>
+  <text x="414" y="362" text-anchor="middle" class="pnum">5</text>
+  <text x="452" y="362" text-anchor="middle" class="pnum">4</text>
+  <text x="490" y="362" text-anchor="middle" class="pnum">3</text>
+  <text x="522" y="362" text-anchor="middle" class="pnum">2</text>
+  <text x="554" y="362" text-anchor="middle" class="pnum">1</text>
+  <text x="376" y="386" text-anchor="middle" class="pinw">NEG</text>
+  <text x="414" y="386" text-anchor="middle" class="pinw">AUX 2</text>
+  <text x="452" y="386" text-anchor="middle" class="pinw">NEG</text>
+  <text x="490" y="386" text-anchor="middle" class="pinw">AUX 1</text>
+  <text x="522" y="386" text-anchor="middle" class="pnum">n/c</text>
+  <text x="554" y="386" text-anchor="middle" class="pinw">BATT</text>
+
+  <rect x="584" y="322" width="230" height="72" rx="4" fill="none" stroke="#5E7A61" stroke-width="1.5"/>
+  <text x="592" y="338" class="grp">SW DIVERT LOAD</text>
+  <text x="610" y="386" text-anchor="middle" class="pinw">R1</text>
+  <text x="655" y="386" text-anchor="middle" class="pinw">R2</text>
+  <text x="700" y="386" text-anchor="middle" class="pinw">R3</text>
+  <text x="745" y="386" text-anchor="middle" class="pinw">R4</text>
+  <text x="790" y="386" text-anchor="middle" class="pinw">NEG</text>
+
+  <!-- ============ Charge controller and battery ============ -->
+  <rect class="box" x="920" y="90" width="220" height="180" rx="6"/>
+  <text x="1030" y="172" text-anchor="middle" class="lbl">Charge controller</text>
+  <text x="1030" y="191" text-anchor="middle" class="sub">MPPT, common negative</text>
+  <text x="934" y="145" class="pin">PV+</text>
+  <text x="934" y="225" class="pin">PV−</text>
+  <text x="970" y="258" text-anchor="middle" class="pin">BAT+</text>
+  <text x="1090" y="258" text-anchor="middle" class="pin">BAT−</text>
+
+  <rect class="box" x="920" y="400" width="220" height="80" rx="6"/>
+  <text x="1030" y="446" text-anchor="middle" class="lbl">48 V battery bank</text>
+  <text x="970" y="420" text-anchor="middle" class="pin">+</text>
+  <text x="1090" y="420" text-anchor="middle" class="pin">−</text>
+
+  <!-- ============ Main power wiring ============ -->
+  <path class="w" d="M220 140 H360"/>
+  <path class="w" d="M220 220 H360"/>
+  <text x="290" y="128" text-anchor="middle" class="cap">TURBINE DC</text>
+  <path class="w" d="M820 140 H920"/>
+  <path class="w" d="M820 220 H920"/>
+  <text x="870" y="128" text-anchor="middle" class="cap">TO PCE</text>
+  <path class="w" d="M970 270 V400"/>
+  <path class="w" d="M1090 270 V400"/>
+
+  <!-- ============ Dump resistors ============ -->
+  <path class="w" d="M610 400 V470"/>
+  <path class="w" d="M655 400 V470"/>
+  <path class="w" d="M700 400 V470"/>
+  <path class="w" d="M745 400 V470"/>
+  <rect x="599" y="470" width="22" height="80" rx="2" fill="#fff" stroke="#17202A" stroke-width="2.5"/>
+  <rect x="644" y="470" width="22" height="80" rx="2" fill="#fff" stroke="#17202A" stroke-width="2.5"/>
+  <rect x="689" y="470" width="22" height="80" rx="2" fill="#fff" stroke="#17202A" stroke-width="2.5"/>
+  <rect x="734" y="470" width="22" height="80" rx="2" fill="#fff" stroke="#17202A" stroke-width="2.5"/>
+  <path class="w" d="M610 550 V590 H790 V400"/>
+  <path class="w" d="M655 550 V590"/>
+  <path class="w" d="M700 550 V590"/>
+  <path class="w" d="M745 550 V590"/>
+  <circle class="node" cx="655" cy="590" r="5"/>
+  <circle class="node" cx="700" cy="590" r="5"/>
+  <circle class="node" cx="745" cy="590" r="5"/>
+  <text x="600" y="622" class="lbl">Dump resistors</text>
+  <text x="600" y="640" class="sub">1 kW each, fit 1 to 4 from R1 up</text>
+
+  <!-- ============ AUX outputs: SSRs and loads ============ -->
+  <rect class="box" x="200" y="432" width="100" height="74" rx="5"/>
+  <text x="250" y="464" text-anchor="middle" class="lbl">SSR 2</text>
+  <text x="250" y="482" text-anchor="middle" class="sub">SSR only</text>
+  <rect class="box" x="200" y="532" width="100" height="74" rx="5"/>
+  <text x="250" y="564" text-anchor="middle" class="lbl">SSR 1</text>
+  <text x="250" y="582" text-anchor="middle" class="sub">SSR only</text>
+
+  <path class="aux" d="M376 400 V452 H300"/>
+  <path class="aux" d="M414 400 V490 H300"/>
+  <path class="aux" d="M452 400 V552 H300"/>
+  <path class="aux" d="M490 400 V590 H300"/>
+  <text x="312" y="447" class="pin" style="fill:#1F6FD1">−</text>
+  <text x="312" y="485" class="pin" style="fill:#1F6FD1">+</text>
+  <text x="312" y="547" class="pin" style="fill:#1F6FD1">−</text>
+  <text x="312" y="585" class="pin" style="fill:#1F6FD1">+</text>
+
+  <rect class="box" x="30" y="432" width="130" height="74" rx="5" style="fill:#fff"/>
+  <text x="95" y="464" text-anchor="middle" class="lbl">AUX load 2</text>
+  <text x="95" y="482" text-anchor="middle" class="sub">e.g. heat pump</text>
+  <rect class="box" x="30" y="532" width="130" height="74" rx="5" style="fill:#fff"/>
+  <text x="95" y="564" text-anchor="middle" class="lbl">AUX load 1</text>
+  <text x="95" y="582" text-anchor="middle" class="sub">e.g. water heater</text>
+  <path class="w" d="M160 454 H200"/>
+  <path class="w" d="M160 484 H200"/>
+  <path class="w" d="M160 554 H200"/>
+  <path class="w" d="M160 584 H200"/>
+  <text x="30" y="630" class="sub">Each SSR switches its load's own supply.</text>
+
+  <!-- ============ Battery feed (optional) ============ -->
+  <path class="bat" d="M970 335 H880 V700 H554 V400"/>
+  <circle cx="970" cy="335" r="5" fill="#1B873F"/>
+  <rect x="898" y="325" width="50" height="20" rx="2" fill="#fff" stroke="#1B873F" stroke-width="2.5"/>
+  <path class="bat" d="M898 335 H948"/>
+  <text x="923" y="314" text-anchor="middle" class="pin" style="fill:#1B873F">FUSE 1 A DC</text>
+  <text x="717" y="690" text-anchor="middle" class="cap" style="fill:#1B873F">BATTERY FEED AND SENSE, 0.5–1.5 mm²</text>
+
+  <!-- ============ Terminals (drawn last) ============ -->
+  <circle class="term" cx="360" cy="140" r="6"/>
+  <circle class="term" cx="360" cy="220" r="6"/>
+  <circle class="term" cx="820" cy="140" r="6"/>
+  <circle class="term" cx="820" cy="220" r="6"/>
+  <circle class="term" cx="376" cy="400" r="5.5"/>
+  <circle class="term" cx="414" cy="400" r="5.5"/>
+  <circle class="term" cx="452" cy="400" r="5.5"/>
+  <circle class="term" cx="490" cy="400" r="5.5"/>
+  <circle class="nc" cx="522" cy="400" r="4.5"/>
+  <circle class="term" cx="554" cy="400" r="5.5"/>
+  <circle class="term" cx="610" cy="400" r="5.5"/>
+  <circle class="term" cx="655" cy="400" r="5.5"/>
+  <circle class="term" cx="700" cy="400" r="5.5"/>
+  <circle class="term" cx="745" cy="400" r="5.5"/>
+  <circle class="term" cx="790" cy="400" r="5.5"/>
+
+  <!-- ============ Key ============ -->
+  <path class="w" d="M30 735 H70"/><text x="80" y="739" class="sub">Power wiring</text>
+  <path class="aux" d="M200 735 H240"/><text x="250" y="739" class="sub">AUX control, SSR only: 12 V through 470 Ω (about 25 mA at most), isolated negative (NEG). Not for relay coils or loads.</text>
+  <path class="bat" d="M30 768 H70"/><text x="80" y="772" class="sub">Battery feed (optional): powers the PowerClamp before the turbine starts and senses the battery for the AUX cut-off. Never connect battery − to the AUX NEG pins.</text>
+</svg>

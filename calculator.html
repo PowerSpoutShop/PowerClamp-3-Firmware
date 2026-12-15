@@ -1,0 +1,168 @@
+---
+title: Dump load calculator
+description: Check a PowerClamp 3 dump load against your turbine output, and where the voltage settles.
+---
+
+<h1>Dump load calculator</h1>
+<p>Check a PowerClamp dump load: what it takes at the divert voltage and, if you enter the turbine's output, where the voltage settles and whether the crowbar would fire. It works on a phone on site, with no internet needed once the page has loaded.</p>
+
+<form class="calc" id="calc" onsubmit="return false">
+  <div>
+    <label for="model">Model</label>
+    <select id="model">
+      <option value="140">PC3-140 (crowbar 140 V)</option>
+      <option value="250" selected>PC3-250 (crowbar 250 V)</option>
+      <option value="400">PC3-400 (crowbar 400 V)</option>
+    </select>
+  </div>
+  <div>
+    <label for="count">Number of resistors</label>
+    <select id="count">
+      <option>1</option><option>2</option><option>3</option><option selected>4</option>
+    </select>
+  </div>
+  <div>
+    <label for="ohms">Resistance of each</label>
+    <select id="ohms">
+      <option value="15">15 Ω</option>
+      <option value="50" selected>50 Ω</option>
+      <option value="120">120 Ω</option>
+      <option value="other">Other…</option>
+    </select>
+    <input type="number" id="ohmsOther" min="1" max="500" step="0.1" placeholder="1 to 500 Ω" hidden>
+  </div>
+  <div>
+    <label for="volts">Divert voltage (V)</label>
+    <input type="number" id="volts" min="1" max="400" step="1" value="210">
+    <div class="hint" id="voltsHint"></div>
+  </div>
+  <div>
+    <label for="turbine">Turbine output (W, optional)</label>
+    <input type="number" id="turbine" min="0" step="10" placeholder="e.g. 3000">
+    <div class="hint">The turbine's total output. 6% is taken off for stator and wiring losses.</div>
+  </div>
+</form>
+
+<div id="alerts"></div>
+
+<div class="result">
+  <h3>Dump load at the divert voltage</h3>
+  <dl>
+    <dt>Each resistor</dt><dd id="rEach">–</dd>
+    <dt>Total</dt><dd id="rTotal">–</dd>
+    <dt>Current, all on</dt><dd id="rCurrent">–</dd>
+    <dt>Matches a turbine output of</dt><dd id="rMatches">–</dd>
+  </dl>
+</div>
+
+<div class="result" id="settleBox" hidden>
+  <h3>With this turbine output</h3>
+  <dl>
+    <dt>Reaching the resistors</dt><dd id="sReach">–</dd>
+    <dt>Voltage settles at</dt><dd id="sVolts">–</dd>
+    <dt>Diverting</dt><dd id="sPct">–</dd>
+    <dt>Each resistor takes</dt><dd id="sEach">–</dd>
+  </dl>
+</div>
+
+<h2>How it works</h2>
+<ul>
+  <li>Each resistor takes V² ÷ R at the divert voltage; the total is that times the number of resistors.</li>
+  <li>Power reaching the resistors is the turbine output × 0.94 (6% stator and wiring losses).</li>
+  <li>If the resistors can take it all, the PowerClamp holds the divert voltage and diverts part of the time.</li>
+  <li>If not, every resistor is fully on and the voltage rises until they take it all: V = √(power × R ÷ number of resistors).</li>
+  <li>If that voltage reaches the hardware crowbar (140, 250 or 400 V), the crowbar fires. Fit more resistors or a lower resistance.</li>
+</ul>
+<p>See <a href="models.html">Models and sizing</a> for the standard resistors for each model.</p>
+
+<script src="{{ '/assets/calc.js' | relative_url }}"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var W = function (w) { return Math.round(w).toLocaleString() + " W"; };
+  var V = function (v) { return v.toFixed(1) + " V"; };
+  var lastModel = $("model").value;
+
+  function ohms() {
+    if ($("ohms").value === "other") return parseFloat($("ohmsOther").value);
+    return parseFloat($("ohms").value);
+  }
+
+  function alert(kind, html) {
+    var d = document.createElement("div");
+    d.className = "alert " + kind;
+    d.innerHTML = html;
+    $("alerts").appendChild(d);
+  }
+
+  function update() {
+    var model = $("model").value;
+    var m = PCCalc.MODELS[model];
+    var n = parseInt($("count").value, 10);
+    var r = ohms();
+    var v = parseFloat($("volts").value);
+    var t = parseFloat($("turbine").value);
+    $("ohmsOther").hidden = $("ohms").value !== "other";
+    $("voltsHint").textContent = "This model diverts at " + m.min + " to " + m.max + " V (default " + m.divert + " V).";
+    $("alerts").innerHTML = "";
+
+    if (!(r >= 1 && r <= 500) || !(v > 0)) {
+      alert("note", "Enter a resistance of 1 to 500 Ω and a divert voltage.");
+      return;
+    }
+    var res = PCCalc.calculate(+model, n, r, v, t > 0 ? t : null);
+
+    $("rEach").textContent = W(res.each);
+    $("rTotal").textContent = W(res.total);
+    $("rCurrent").textContent = res.current.toFixed(1) + " A";
+    $("rMatches").textContent = W(res.matches);
+
+    if (res.divertAtCrowbar) {
+      alert("bad", "<b>The divert voltage must be below the " + m.crowbar + " V crowbar.</b>");
+    } else if (res.outOfRange) {
+      alert("note", "The PC3-" + model + " diverts at " + m.min + " to " + m.max + " V. A set point outside this range runs at the nearest limit.");
+    }
+    if (res.current > PCCalc.MAX_CURRENT) {
+      alert("bad", "<b>" + res.current.toFixed(1) + " A with every resistor on is above the PowerClamp's " + PCCalc.MAX_CURRENT + " A maximum diversion current.</b> Use fewer resistors, a higher resistance or a lower divert voltage.");
+    }
+
+    var box = $("settleBox");
+    if (res.settled == null) { box.hidden = true; return; }
+    box.hidden = false;
+    $("sReach").textContent = W(res.reaching);
+    $("sVolts").textContent = res.holds ? V(res.settled) + " (the divert voltage)"
+                                        : V(res.settled) + " (" + res.above.toFixed(1) + " V above the divert voltage)";
+    $("sPct").textContent = res.holds ? res.percent.toFixed(0) + "%" : "100%, every resistor fully on";
+    $("sEach").textContent = W(res.settledEach);
+
+    if (res.crowbarFires) {
+      alert("bad", "<b>The crowbar would fire.</b> The dump load is too small for this turbine output: the voltage would rise to " +
+            V(res.settled) + ", at or above the " + m.crowbar + " V crowbar. Fit more resistors or a lower resistance.");
+    } else if (!res.holds) {
+      alert("note", "Every resistor is fully on and the voltage rises to " + V(res.settled) + ", below the " + m.crowbar +
+            " V crowbar. More resistors would hold it at the divert voltage.");
+    } else {
+      alert("ok", "The dump load takes the turbine's output at the divert voltage.");
+    }
+    if (res.settledCurrent > PCCalc.MAX_CURRENT && !(res.current > PCCalc.MAX_CURRENT)) {
+      alert("bad", "<b>" + res.settledCurrent.toFixed(1) + " A at " + V(res.settled) + " is above the " + PCCalc.MAX_CURRENT + " A maximum diversion current.</b>");
+    }
+  }
+
+  $("model").addEventListener("change", function () {
+    // A new model starts from its standard resistors and default divert voltage
+    var m = PCCalc.MODELS[$("model").value];
+    $("ohms").value = String(m.ohms);
+    $("count").value = String(m.count);
+    $("volts").value = m.divert;
+    lastModel = $("model").value;
+    update();
+  });
+  ["count", "ohms", "ohmsOther", "volts", "turbine"].forEach(function (id) {
+    $(id).addEventListener("input", update);
+    $(id).addEventListener("change", update);
+  });
+  update();
+})();
+</script>

@@ -1,0 +1,48 @@
+---
+title: Full manual
+description: The whole PowerClamp 3 support site on one page, to read or save as a PDF.
+---
+{% comment %}
+  Built from the site's own pages, so it is always the same as them.
+  Each section is a page's .md file without its front matter, converted here.
+  Links between pages are turned into links to the sections on this page.
+{% endcomment %}
+{% assign sections = "index,models,setup,firmware,USB-install,changelog" | split: "," %}
+{% assign titles = "Overview,Models and sizing,Install and set up,Firmware,Install firmware over USB,Change log" | split: "," %}
+{% assign calc_url = '/calculator.html' | absolute_url %}
+{% assign calc_md = "](" | append: calc_url | append: ")" %}
+{% assign calc_href = 'href="' | append: calc_url | append: '"' %}
+
+<div class="manual-cover">
+  <p class="manual-brand">PowerSpout</p>
+  <h1>PowerClamp 3 manual</h1>
+  <p>Support, set-up, dump load sizing and firmware for the PowerClamp 3 diversion controller (140 V, 250 V and 400 V models).</p>
+  <p class="manual-date">Created {{ site.time | date: "%-d %B %Y" }}. The latest version is at <a href="{{ '/manual.html' | absolute_url }}">{{ '/manual.html' | absolute_url }}</a></p>
+  <p class="no-print"><button class="button" type="button" onclick="window.print()">Download PDF</button></p>
+  <p class="no-print hint">In the print window, choose <b>Save as PDF</b> as the printer. On a phone, use Share, then Print or Save as PDF.</p>
+
+  <h2>Contents</h2>
+  <ol class="manual-toc">
+  {% for s in sections %}
+    <li><a href="#sec-{{ s }}">{{ titles[forloop.index0] }}</a></li>
+  {% endfor %}
+  </ol>
+  <p>The <a href="{{ calc_url }}">dump load calculator</a> works on the website only.</p>
+</div>
+
+{% for s in sections %}
+  {% capture raw %}{% include_relative {{ s }}.md %}{% endcapture %}
+  {% assign parts = raw | split: "---" %}
+  {% assign size = parts | size %}
+  {% assign body = parts | slice: 2, size | join: "---" %}
+  {% for t in sections %}
+    {% assign from_anchor = "](" | append: t | append: ".md#" %}
+    {% assign from_page = "](" | append: t | append: ".md)" %}
+    {% assign to_page = "](#sec-" | append: t | append: ")" %}
+    {% assign body = body | replace: from_anchor, "](#" | replace: from_page, to_page %}
+  {% endfor %}
+  {% assign body = body | replace: "](calculator.html)", calc_md | replace: 'href="calculator.html"', calc_href %}
+<section class="manual-section" id="sec-{{ s }}">
+{{ body | markdownify }}
+</section>
+{% endfor %}

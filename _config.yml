@@ -1,0 +1,20 @@
+title: PowerClamp 3 support
+description: Support, set-up, dump load sizing and firmware for the PowerSpout PowerClamp 3 diversion controller (140 V, 250 V and 400 V models).
+repo: https://github.com/PowerSpoutShop/PowerClamp-3-Firmware
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+exclude:
+  - notes/
+  - README.md
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

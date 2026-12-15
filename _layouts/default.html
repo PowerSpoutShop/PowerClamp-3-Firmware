@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}">PowerClamp 3 <span>support</span></a>
+    <nav>
+      {% assign here = page.url %}
+      <a href="{{ '/' | relative_url }}"{% if here == '/' %} class="on"{% endif %}>Overview</a>
+      <a href="{{ '/models.html' | relative_url }}"{% if here == '/models.html' %} class="on"{% endif %}>Models &amp; sizing</a>
+      <a href="{{ '/calculator.html' | relative_url }}"{% if here == '/calculator.html' %} class="on"{% endif %}>Calculator</a>
+      <a href="{{ '/setup.html' | relative_url }}"{% if here == '/setup.html' %} class="on"{% endif %}>Install &amp; set up</a>
+      <a href="{{ '/firmware.html' | relative_url }}"{% if here == '/firmware.html' or here == '/USB-install.html' %} class="on"{% endif %}>Firmware</a>
+      <a href="{{ '/changelog.html' | relative_url }}"{% if here == '/changelog.html' %} class="on"{% endif %}>Change log</a>
+      <a href="{{ '/manual.html' | relative_url }}"{% if here == '/manual.html' %} class="on"{% endif %}>Full manual (PDF)</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+{{ content }}
+</main>
+<footer class="wrap">
+  <p>PowerClamp 3 by <a href="https://www.powerspout.com">PowerSpout</a> · <a href="https://www.powerspout.com/pages/contact">Contact us</a> · <a href="{{ site.repo }}/releases/latest">Latest firmware</a></p>
+</footer>
+<script>
+// Links in the page text open in a new tab, so the reader can tab back to the steps they were following.
+// The menu, footer, overview cards and links within the same page stay in this tab.
+document.querySelectorAll("main a[href]").forEach(function (a) {
+  var h = a.getAttribute("href");
+  if (!h || h.charAt(0) === "#" || a.closest(".cards")) return;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+</script>
+</body>
+</html>
